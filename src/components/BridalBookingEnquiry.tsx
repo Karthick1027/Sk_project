@@ -101,8 +101,8 @@ export default function BridalBookingEnquiry({ availabilityConfirmed, bookingSta
       };
       const instance = new window.Razorpay({
         key: order.keyId, amount: order.amount, currency: order.currency, order_id: order.orderId,
-        name: 'SK Bridal Studio', description: `Bridal booking advance - ${details.days.length} day(s)`,
-        image: `${window.location.origin}/Sk_logo_black.png`,
+        name: 'Bridal Studio', description: `Bridal booking advance - ${details.days.length} day(s)`,
+        image: __RAZORPAY_CHECKOUT_LOGO__,
         notes: { about_url: `${window.location.origin}/about`, privacy_policy_url: `${window.location.origin}/privacy-policy` },
         prefill: { name: details.name.trim(), email: details.email.trim().toLowerCase(), contact: `+91${details.phone}` },
         readonly: { contact: true, email: true }, hidden: { contact: true, email: true },

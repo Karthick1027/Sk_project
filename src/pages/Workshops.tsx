@@ -369,8 +369,8 @@ const Workshops: React.FC = () => {
       if (!window.Razorpay || order.amount !== paymentAmountPaise(paymentAmount) || order.currency !== 'INR' || !order.orderId || !order.keyId) throw new Error('Invalid payment order.');
       const instance = new window.Razorpay({
         key: order.keyId, amount: order.amount, currency: order.currency, order_id: order.orderId,
-        name: 'SK Bridal Studio', description: `${submitted.course} — ${formatPaymentAmount(order.amount / 100)} advance`,
-        image: `${window.location.origin}/Sk_logo_black.png`,
+        name: 'Bridal Studio', description: `${submitted.course} — ${formatPaymentAmount(order.amount / 100)} advance`,
+        image: __RAZORPAY_CHECKOUT_LOGO__,
         notes: { about_url: `${window.location.origin}/about`, privacy_policy_url: `${window.location.origin}/privacy-policy` },
         prefill: { name: submitted.name, contact: submitted.phone, ...(submitted.email ? { email: submitted.email } : {}) },
         theme: { color: '#4B3025' }, redirect: false, retry: { enabled: false },
@@ -466,14 +466,6 @@ const Workshops: React.FC = () => {
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-champagne/30 blur-3xl" />
 
         <div className="relative container mx-auto grid items-center gap-12 px-4 pt-6 pb-8 sm:pt-14 sm:pb-14 md:max-w-[90%] lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-16 lg:pb-6">
-          <img
-            src="/images/workshop-academy-art.svg"
-            alt=""
-            aria-hidden="true"
-            width={420}
-            height={260}
-            className="pointer-events-none absolute left-[31%] top-3 hidden w-[30%] max-w-[380px] select-none xl:block"
-          />
           <div className="text-center lg:text-left animate-fade-in">
             <span className="inline-flex items-center gap-2.5 rounded-full border border-champagne bg-ivory/80 px-4 py-2 font-inter text-[11px] font-semibold uppercase tracking-[0.3em] text-cocoa">
               <span className="relative flex h-2 w-2">

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -36,6 +37,10 @@ export default defineConfig({
   plugins: [react(), siteFiles()],
   define: {
     __SITE_URL__: JSON.stringify(SITE_URL),
+    // Razorpay supports an embedded logo, including when the site runs on localhost.
+    __RAZORPAY_CHECKOUT_LOGO__: JSON.stringify(
+      `data:image/png;base64,${readFileSync(new URL('./public/Sk_logo_black.png', import.meta.url)).toString('base64')}`,
+    ),
   },
   optimizeDeps: {
     exclude: ['lucide-react'],

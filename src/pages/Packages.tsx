@@ -357,49 +357,6 @@ const PackageCard: React.FC<PackageCardProps> = ({
   );
 };
 
-// Point on a quadratic curve from (x0,y0) via control (cx,cy) to (x1,y1), used to string beads along a necklace
-const onCurve = (t: number, x0: number, y0: number, cx: number, cy: number, x1: number, y1: number) => ({
-  x: (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t ** 2 * x1,
-  y: (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t ** 2 * y1,
-});
-
-// Gold beads on the outer strand (the gap in the middle is where the pendant hangs), pearls on the inner one
-const goldBeads = Array.from({ length: 19 }, (_, i) => onCurve(0.05 + i * 0.05, 12, 6, 120, 196, 228, 6)).filter(
-  (_, i) => i < 8 || i > 10
-);
-const pearls = Array.from({ length: 15 }, (_, i) => onCurve(0.06 + i * 0.0629, 44, 6, 120, 128, 196, 6));
-
-// Temple-style haaram: pearl strand, gold bead strand and a ruby pendant with pearl drops
-const Necklace: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <svg viewBox="0 0 240 200" aria-hidden="true" className={className}>
-    <path d="M12 6 Q120 196 228 6" fill="none" className="stroke-mocha/60" strokeWidth="1.2" />
-    <path d="M44 6 Q120 128 196 6" fill="none" className="stroke-champagne" strokeWidth="1" />
-    {pearls.map((p, i) => (
-      <circle key={`p${i}`} cx={p.x} cy={p.y} r="3.2" className="fill-ivory stroke-champagne" strokeWidth="1" />
-    ))}
-    {goldBeads.map((b, i) => (
-      <g key={`g${i}`}>
-        <circle cx={b.x} cy={b.y} r={i % 2 ? 3.4 : 5} className="fill-champagne stroke-mocha" strokeWidth="1" />
-        {i % 2 === 0 && <circle cx={b.x} cy={b.y} r="1.8" className="fill-clay/60" />}
-      </g>
-    ))}
-    {/* Pendant */}
-    <g transform="translate(120 104)">
-      <path d="M-14 0 Q0 -10 14 0" fill="none" className="stroke-mocha" strokeWidth="1.2" />
-      <path d="M0 2 C 18 10 18 34 0 50 C -18 34 -18 10 0 2 Z" className="fill-champagne stroke-mocha" strokeWidth="1.2" />
-      <path d="M0 10 C 10 16 10 30 0 40 C -10 30 -10 16 0 10 Z" className="fill-ivory/70 stroke-mocha/70" strokeWidth="0.8" />
-      <ellipse cx="0" cy="25" rx="4.5" ry="7" className="fill-clay/70" />
-      <circle cx="-1.5" cy="22" r="1.2" className="fill-ivory/80" />
-      {[-12, 0, 12].map((x) => (
-        <g key={x}>
-          <line x1={x * 0.6} y1={x ? 44 : 50} x2={x} y2={x ? 58 : 62} className="stroke-mocha/70" strokeWidth="0.8" />
-          <circle cx={x} cy={x ? 61 : 66} r={x ? 3 : 4} className="fill-ivory stroke-champagne" strokeWidth="1" />
-        </g>
-      ))}
-    </g>
-  </svg>
-);
-
 // Jhumka earring on a thread, swinging gently from the top of the card
 const Jhumka: React.FC<{ className?: string; thread: number; delay?: string }> = ({ className = '', thread, delay }) => (
   <div
@@ -616,7 +573,7 @@ const Packages: React.FC = () => {
         </div>
 
         {/* Add-ons + jewellery */}
-        <div className="mt-7 sm:mt-9 grid gap-4 lg:grid-cols-5">
+        <div className="mt-7 sm:mt-9 grid gap-4 lg:grid-cols-5 lg:items-stretch">
           <div className="card p-5 sm:p-6 lg:col-span-3">
             <p className="eyebrow">Good to know</p>
             <h3 className="mt-3 font-playfair text-2xl sm:text-3xl font-medium text-chocolate">
@@ -635,17 +592,13 @@ const Packages: React.FC = () => {
             </p>
           </div>
 
-          {/* Bottom padding leaves room for the necklace wherever the card isn't stretched taller than its text */}
-          <div className="relative overflow-hidden rounded-2xl bg-beige p-5 pb-32 sm:p-6 sm:pb-36 xl:pb-6 border border-sand lg:col-span-2">
+          <div className="relative overflow-hidden rounded-2xl border border-sand bg-beige p-5 sm:p-6 lg:col-span-2">
             <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-champagne/40 blur-3xl" />
             <div aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-6 h-56 w-56 rounded-full bg-champagne/30 blur-3xl" />
 
             {/* Jewellery illustrations */}
             <Jhumka thread={18} className="pointer-events-none absolute top-0 right-8 w-7 sm:right-12 sm:w-8" />
             <Jhumka thread={46} delay="-2.5s" className="pointer-events-none absolute top-0 right-20 w-6 sm:right-24 sm:w-7" />
-            <Necklace className="pointer-events-none absolute -bottom-4 right-2 w-40 sm:w-44 sm:right-6 drop-shadow-[0_8px_14px_rgba(59,38,30,0.12)]" />
-            <Sparkles aria-hidden="true" className="pointer-events-none absolute bottom-36 right-56 h-4 w-4 text-mocha/60 animate-twinkle motion-reduce:animate-none hidden sm:block" />
-            <Sparkles aria-hidden="true" className="pointer-events-none absolute bottom-10 right-64 h-3 w-3 text-mocha/50 animate-twinkle motion-reduce:animate-none [animation-delay:-1.5s] hidden sm:block" />
 
             <div className="relative">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ivory text-cocoa ring-1 ring-champagne">
@@ -762,13 +715,13 @@ const Packages: React.FC = () => {
             <div className="min-w-0 rounded-2xl border border-sand bg-ivory/70 p-4 sm:p-5 lg:col-span-5">
               <div className="flex min-w-0 flex-col gap-3">
                 <h4 className="shrink-0 whitespace-nowrap font-inter text-sm font-semibold text-cocoa">We accept</h4>
-                <ul className="grid w-full grid-cols-4 gap-1.5 sm:grid-cols-5 sm:gap-2 xl:grid-cols-5 2xl:grid-cols-7">
+                <ul className="flex flex-wrap gap-1.5 sm:gap-2">
                   {paymentMethods.map((method) => {
                     const Icon = paymentIcons[method] ?? Wallet;
                     return (
-                      <li key={method} className="flex min-w-0 flex-col items-center justify-center gap-1 whitespace-nowrap rounded-md border border-champagne/25 bg-chocolate px-1 py-2 text-center font-inter text-[9px] leading-tight text-ivory sm:flex-row sm:gap-1.5 sm:px-1.5 sm:text-[11px] 2xl:px-2.5 2xl:text-sm">
+                      <li key={method} className="flex items-center gap-1.5 whitespace-nowrap rounded-md border border-champagne/25 bg-chocolate px-2 py-1.5 font-inter text-[11px] leading-tight text-ivory">
                         <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-champagne sm:h-4 sm:w-4" />
-                        <span className="max-w-full truncate">{method}</span>
+                        <span>{method}</span>
                       </li>
                     );
                   })}
