@@ -38,11 +38,12 @@ const Contact: React.FC = () => {
       <PageHero
         eyebrow="Get in Touch"
         backdrop={<ContactBackdrop />}
+        padding="py-7 sm:pt-10 sm:pb-8"
         title="Let's Connect"
         subtitle="For appointments, studio visits or a quick question, find the best way to reach us below."
       />
 
-      <div id="contact" className="py-10 md:py-14 bg-ivory scroll-mt-20">
+      <div id="contact" className="scroll-mt-20 bg-ivory pt-6 pb-10 md:pt-8 md:pb-14">
         <div className="container mx-auto px-4 md:max-w-[90%]">
           <div className="max-w-6xl mx-auto">
             {/* Contact Information */}
@@ -108,11 +109,11 @@ const Contact: React.FC = () => {
                 <dl className="divide-y divide-sand font-inter">
                   <div className="py-3">
                     <dt className="font-semibold text-chocolate">Srinithi A</dt>
-                    <dd className="mt-1 text-sm sm:text-base leading-relaxed text-ink">Founder | Lead Makeup Artist | Mentor</dd>
+                    <dd className="mt-1 text-sm sm:text-base leading-relaxed text-ink">Founder | Lead Makeup Artist | Mentor | Entrepreneur</dd>
                   </div>
                   <div className="py-3">
                     <dt className="font-semibold text-chocolate">Karthikeyan N</dt>
-                    <dd className="mt-1 text-sm sm:text-base leading-relaxed text-ink">Co-Founder | Business Director</dd>
+                    <dd className="mt-1 text-sm sm:text-base leading-relaxed text-ink">Co-Founder | Business Director | Entrepreneur</dd>
                   </div>
                 </dl>
               </div>

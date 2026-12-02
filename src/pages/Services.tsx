@@ -101,6 +101,7 @@ const Services: React.FC = () => {
   return (
     <div className="pt-20 min-h-screen bg-ivory">
       <PageHero
+        compact
         eyebrow="Our Services"
         backdrop={<ServicesBackdrop />}
         title={
@@ -126,7 +127,7 @@ const Services: React.FC = () => {
       </section>
 
       {/* Three crafts */}
-      <section className="py-10 md:py-16">
+      <section className="pt-6 pb-8 md:pt-8 md:pb-12">
         <div className="container mx-auto px-4 md:max-w-[90%]">
           <SectionHeading
             eyebrow="What I Do"
@@ -197,56 +198,20 @@ const Services: React.FC = () => {
         </div>
       </section>
 
-      {/* Complimentary extras, styled as a ribbon-tied gift box */}
-      <section className="relative overflow-hidden bg-beige py-10 md:py-16">
-        <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-blush/60 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-champagne/40 blur-3xl" />
-        <div className="relative container mx-auto px-4 md:max-w-[90%]">
-          <SectionHeading
-            eyebrow="Complimentary"
-            title="My Gift to Every Bride"
-            subtitle="Included with every bridal package, at no extra cost"
-            className="mb-8 md:mb-10"
-          />
-
-          <div className="mx-auto max-w-4xl rounded-[1.5rem] sm:rounded-[2rem] bg-chocolate p-2 sm:p-3 shadow-luxe">
-            <div className="relative grid overflow-hidden rounded-[1.1rem] sm:rounded-[1.5rem] border border-champagne/25 sm:grid-cols-2">
-              {/* Ribbons + knot */}
-              <div aria-hidden="true" className="absolute inset-y-0 left-1/2 hidden w-4 -translate-x-1/2 bg-champagne/20 sm:block" />
-              <div aria-hidden="true" className="absolute inset-x-0 top-1/2 hidden h-4 -translate-y-1/2 bg-champagne/20 sm:block" />
-              <button
-                type="button"
-                onClick={() => setGiftOpen(true)}
-                aria-label="Open your bridal gift"
-                className="group absolute left-1/2 top-1/2 z-10 hidden h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-champagne text-chocolate ring-8 ring-chocolate transition-transform duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-champagne/60 sm:flex"
-              >
-                <span aria-hidden="true" className="absolute inset-0 rounded-full bg-champagne/60 animate-ping motion-reduce:hidden" />
-                <Gift className="relative h-7 w-7 transition-transform duration-300 group-hover:-rotate-12" />
-                <span className="absolute left-1/2 top-full mt-4 -translate-x-1/2 whitespace-nowrap rounded-full border border-champagne/40 bg-chocolate px-3 py-1 font-inter text-[10px] font-semibold uppercase tracking-[0.25em] text-champagne">
-                  Tap to open
-                </span>
-              </button>
-
-              {compliments.map((c, i) => (
-                <div
-                  key={c.title}
-                  className={`group relative flex items-start gap-3 border-b border-champagne/15 px-4 py-4 last:border-b-0 sm:gap-4 sm:border-b-0 sm:p-10 ${
-                    i % 2 === 0 ? 'sm:pr-14' : 'sm:pl-14'
-                  } ${i < 2 ? 'sm:pb-14' : 'sm:pt-14'}`}
-                >
-                  <span className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-ivory/10 text-champagne ring-1 ring-champagne/30 transition-colors duration-500 group-hover:bg-champagne group-hover:text-chocolate">
-                    <c.icon className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <h3 className="font-playfair text-xl sm:text-2xl font-medium text-ivory">{c.title}</h3>
-                    <p className="mt-1 sm:mt-1.5 font-inter text-sm leading-relaxed text-sand/80">{c.text}</p>
-                  </div>
-                </div>
-              ))}
+      <section aria-labelledby="bridal-gift-heading" className="border-y border-sand/60 bg-beige/60 py-4 md:py-6">
+        <div className="container mx-auto px-4 md:max-w-[90%]">
+          <div className="mx-auto flex max-w-4xl flex-col items-center gap-3 rounded-[1.5rem] border border-sand bg-gradient-to-br from-ivory to-champagne/25 px-4 py-4 text-center shadow-soft md:flex-row md:justify-between md:gap-8 md:px-8 md:py-5 md:text-left">
+            <div>
+              <p className="eyebrow mb-1.5">Complimentary</p>
+              <h2 id="bridal-gift-heading" className="text-balance font-playfair text-3xl font-medium leading-tight text-chocolate sm:text-4xl">
+                My Gift to <span className="font-cormorant italic text-cocoa">Every Bride</span>
+              </h2>
+              <p className="mt-2 text-pretty font-inter text-base leading-snug text-ink">
+                Included with every bridal package, at no extra cost
+              </p>
             </div>
-            {/* The ribbon knot is hidden on phones, so offer the gift as a button instead */}
-            <button type="button" onClick={() => setGiftOpen(true)} className="btn-secondary mx-auto mt-2 mb-1 flex w-fit !px-5 !py-2 text-sm sm:hidden">
-              <Gift className="h-4 w-4" />
+            <button type="button" aria-haspopup="dialog" onClick={() => setGiftOpen(true)} className="btn-primary min-h-11 shrink-0 !gap-2 !rounded-full !px-5 !py-2 text-sm">
+              <Gift aria-hidden="true" className="h-4 w-4" />
               Open Your Gift
             </button>
           </div>
@@ -256,7 +221,7 @@ const Services: React.FC = () => {
       <GiftCelebration open={giftOpen} onClose={closeGift} items={compliments} whatsappUrl={WHATSAPP_URL} />
 
       {/* Brands marquee */}
-      <section className="py-10 md:py-14 bg-ivory">
+      <section className="bg-ivory pt-7 pb-10 md:pt-9 md:pb-14">
         <div className="container mx-auto px-4 md:max-w-[90%]">
           <SectionHeading
             eyebrow="In My Kit"

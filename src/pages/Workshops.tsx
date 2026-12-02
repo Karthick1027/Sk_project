@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import {
   ArrowDown, Sparkles, Info, Radio, VideoOff, ShieldCheck, MonitorPlay, MessagesSquare, Award, Send,
-  LockKeyhole, Loader2, AlertCircle, Paperclip, ChevronDown, type LucideIcon,
+  LockKeyhole, Loader2, AlertCircle, Paperclip, ChevronDown, Instagram, Eye, type LucideIcon,
 } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import CtaBanner from '../components/CtaBanner';
@@ -21,6 +21,8 @@ import muhurthamImage from '../images/gallery/client_2170.jpg';
 import receptionImage from '../images/gallery/client_2163.jpg';
 
 const INSTAGRAM_URL = 'https://instagram.com/srinithimakeupartist';
+const WORKSHOP_WHATSAPP_URL = `https://wa.me/918668038093?text=${encodeURIComponent("Hi SK Bridal Studio! I'd like to know the dates and fee for your next live online bridal makeup workshop.")}`;
+const SOCIAL_BUTTON_CLASS = 'btn min-h-12 !gap-2 !rounded-full border border-champagne/30 bg-ivory/[0.06] !px-2 !py-2 text-sm tracking-normal text-ivory focus-visible:ring-offset-chocolate motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none sm:text-[15px]';
 
 function focusRegistrationField(name: string) {
   // Wait for React to display errors and re-enable fields after a failed request.
@@ -226,6 +228,8 @@ const CertificatePreview: React.FC = () => (
 
 const Workshops: React.FC = () => {
   const [active, setActive] = useState(0);
+  const dayPanel = useRef<HTMLDivElement>(null);
+  const revealDayPanel = useRef(false);
   const [pendingPayment, setPendingPayment] = useState<PendingPayment | null>(readPendingPayment);
   const [registration, setRegistration] = useState<Registration>(() => {
     const pending = readPendingPayment();
@@ -255,6 +259,19 @@ const Workshops: React.FC = () => {
     verifying: 'Verifying payment and confirming registration...',
   };
   const day = days[active];
+  const nextDayIndex = (active + 1) % days.length;
+  const nextDay = days[nextDayIndex];
+
+  useEffect(() => {
+    if (!revealDayPanel.current) return;
+    revealDayPanel.current = false;
+    const panel = dayPanel.current;
+    panel?.focus({ preventScroll: true });
+    panel?.scrollIntoView({
+      block: 'start',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }, [active]);
 
   useEffect(() => {
     if (!paymentProofFile || !paymentProofFile.type.startsWith('image/') || paymentProofFile.size > MAX_PAYMENT_PROOF_BYTES) {
@@ -606,9 +623,11 @@ const Workshops: React.FC = () => {
           <div
             key={day.num}
             id="day-panel"
+            ref={dayPanel}
             role="tabpanel"
             aria-labelledby={`day-tab-${day.num}`}
-            className="mt-7 grid items-start gap-7 animate-fade-in lg:mt-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-9"
+            tabIndex={-1}
+            className="mt-7 grid scroll-mt-24 items-start gap-7 animate-fade-in motion-reduce:animate-none lg:mt-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-9"
           >
             <div className="relative mx-auto w-[calc(100%-2rem)] max-w-sm lg:sticky lg:top-28">
               <div aria-hidden="true" className="absolute -inset-4 rounded-t-full border border-champagne" />
@@ -671,12 +690,25 @@ const Workshops: React.FC = () => {
                     </li>
                   ))}
                 </ol>
-                {day.note && (
-                  <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-blush/60 px-4 py-2 font-inter text-xs font-medium text-cocoa">
-                    <Info className="h-3.5 w-3.5 shrink-0" />
-                    {day.note}
-                  </p>
-                )}
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  {day.note && (
+                    <p className="inline-flex items-center gap-2 rounded-full bg-blush/60 px-4 py-2 font-inter text-xs font-medium text-cocoa">
+                      <Info aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                      {day.note}
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      revealDayPanel.current = true;
+                      setActive(nextDayIndex);
+                    }}
+                    className="btn-outline ml-auto min-h-11 !gap-2 !whitespace-normal !px-4 !py-2.5 text-center text-sm"
+                  >
+                    <Eye aria-hidden="true" className="h-4 w-4 shrink-0" />
+                    Show Day {nextDay.num} {nextDay.title} {nextDay.accent}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -903,9 +935,33 @@ const Workshops: React.FC = () => {
         title="New Workshops Are Announced on Instagram First"
         text="Choose a course and send your details to hear about the next session."
       >
-        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost-light">
-          Follow @srinithimakeupartist
-        </a>
+        <div className="mx-auto grid w-full max-w-sm grid-cols-2 gap-2.5 sm:gap-4">
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${SOCIAL_BUTTON_CLASS} hover:border-[#E98BA8]/60 hover:bg-[#E98BA8]/10 hover:shadow-[0_4px_16px_rgba(225,48,108,0.18)]`}
+          >
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[linear-gradient(35deg,#C65025,#B42E64,#71369A)] text-white ring-1 ring-white/15">
+              <Instagram aria-hidden="true" className="h-4 w-4" />
+            </span>
+            Instagram
+          </a>
+          <a
+            href={WORKSHOP_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${SOCIAL_BUTTON_CLASS} hover:border-[#25D366]/50 hover:bg-[#25D366]/10`}
+          >
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#124C36] ring-1 ring-[#25D366]/45">
+              {/* WhatsApp glyph from Bootstrap Icons (MIT). */}
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" className="h-4 w-4 text-white">
+                <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
+              </svg>
+            </span>
+            WhatsApp
+          </a>
+        </div>
       </CtaBanner>
     </div>
   );

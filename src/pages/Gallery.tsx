@@ -293,7 +293,7 @@ const Gallery: React.FC = () => {
             <img
               src={clientPhoto(2154)}
               alt="Smiling bride in a violet silk saree and temple-gold jewellery"
-              className="h-full w-full object-cover object-[0%_30%] scale-150 origin-[49%_30%] lg:object-center lg:scale-[1.8] lg:origin-[4%_24%]"
+              className="h-full w-full object-cover object-[0%_30%] scale-150 origin-[49%_30%] lg:object-[50%_38%] lg:scale-[1.8] lg:origin-[4%_24%] 2xl:object-[50%_28%]"
             />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-beige via-beige/10 to-transparent lg:bg-gradient-to-r lg:via-beige/30 lg:via-25% lg:to-50%" />
@@ -304,7 +304,7 @@ const Gallery: React.FC = () => {
           </p>
         </div>
 
-        <div className="relative container mx-auto px-4 md:max-w-[90%] -mt-10 sm:-mt-14 pb-5 sm:pb-12 lg:mt-0 lg:py-20 xl:py-24">
+        <div className="relative container mx-auto px-4 md:max-w-[90%] -mt-10 sm:-mt-14 pb-5 sm:pb-9 lg:mt-0 lg:py-12 xl:py-14">
           <div className="max-w-xl animate-fade-in">
             <p className="eyebrow mb-4 sm:mb-5">Our Portfolio</p>
             <h1 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-medium text-chocolate leading-[1.1]">

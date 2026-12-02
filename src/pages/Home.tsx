@@ -99,19 +99,19 @@ const Home: React.FC = () => {
       <section className="relative overflow-hidden bg-gradient-to-b from-beige via-ivory to-ivory">
         <HeroBackdrop />
 
-        <div className="relative container mx-auto md:max-w-[90%] px-4 py-10 sm:py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="animate-fade-in text-center lg:text-left">
+        <div className="relative container mx-auto md:max-w-[90%] px-4 py-9 sm:py-10 lg:pt-14 lg:pb-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="animate-fade-in text-center lg:mt-4 lg:self-start lg:text-left">
             <p className="eyebrow">Bridal Makeup · Events · Academy</p>
-            <h1 className="mt-6 font-playfair text-4xl min-[400px]:text-5xl md:text-6xl xl:text-7xl font-medium text-chocolate leading-[1.08]">
+            <h1 className="mt-4 font-playfair text-[2.125rem] min-[400px]:text-[2.75rem] md:text-[3.375rem] xl:text-[4rem] font-medium text-chocolate leading-[1.08] sm:mt-5">
               Beauty Beyond
-              <span className="block font-cormorant italic font-medium text-cocoa mt-2">Expectations</span>
+              <span className="mt-1 block font-cormorant italic font-medium text-cocoa">Expectations</span>
             </h1>
-            <div className="ornament mt-6 sm:mt-8 mx-auto lg:mx-0" />
-            <p className="mt-6 sm:mt-8 font-inter text-base sm:text-lg md:text-xl text-ink max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            <div className="ornament mx-auto mt-4 sm:mt-5 lg:mx-0" />
+            <p className="mx-auto mt-4 max-w-xl font-inter text-base leading-relaxed text-ink sm:mt-5 sm:text-lg lg:mx-0">
               Professional makeup artistry for your most precious moments. From dreamy bridal looks to glamorous events,
               I create beauty that reflects your unique radiance.
             </p>
-            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center lg:justify-start">
+            <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center lg:justify-start">
               <Link to="/packages#booking-options" className="btn-primary">
                 Book Your Makeup
                 <ArrowRight className="w-4 h-4" />
@@ -125,7 +125,7 @@ const Home: React.FC = () => {
               </Link>
             </div>
 
-            <div className="mt-8 sm:mt-10 flex items-center justify-center lg:justify-start gap-4 sm:gap-6 text-cocoa">
+            <div className="mt-5 flex items-center justify-center lg:justify-start gap-4 sm:gap-6 text-cocoa">
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 text-mocha fill-current" />
@@ -139,13 +139,13 @@ const Home: React.FC = () => {
           </div>
 
           {/* Arched portrait */}
-          <div className="relative mx-auto mt-12 lg:mt-0 w-[calc(100%-2rem)] max-w-xs sm:max-w-sm md:max-w-md animate-fade-in" style={{ animationDelay: '0.2s' }}>
+          <div className="relative mx-auto mt-10 lg:mt-0 w-[calc(100%-2rem)] max-w-xs sm:max-w-sm md:max-w-md animate-fade-in" style={{ animationDelay: '0.2s' }}>
             {/* Outer hairline arch */}
             <div className="absolute -inset-4 rounded-t-full border border-champagne" />
             {/* Lotus crowning the arch */}
             <svg
               viewBox="-95 -112 190 128"
-              className="absolute -top-[4.5rem] left-1/2 w-28 -translate-x-1/2 text-mocha"
+              className="absolute -top-[4.5rem] left-1/2 w-28 -translate-x-1/2 text-mocha lg:-top-14 lg:w-24"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -155,12 +155,12 @@ const Home: React.FC = () => {
               <LotusFlower x={0} y={0} />
             </svg>
             {/* Gold rim */}
-            <div className="relative aspect-[4/5] rounded-t-full p-1.5 bg-gradient-to-b from-champagne via-mocha to-champagne shadow-luxe">
+            <div className="relative aspect-[10/11] rounded-t-full p-1.5 bg-gradient-to-b from-champagne via-mocha to-champagne shadow-luxe lg:aspect-square">
               <div className="relative h-full w-full overflow-hidden rounded-t-full bg-sand ring-1 ring-ivory/70">
                 <img
                   src={clientImage}
                   alt="Our bridal client, makeup by SK Bridal Studio"
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full object-cover object-[50%_42%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-chocolate/30 via-transparent to-transparent" />
               </div>
@@ -180,7 +180,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="py-10 md:py-16 bg-ivory">
+      <section className="bg-ivory pt-7 pb-10 md:pt-10 md:pb-16">
         <div className="container mx-auto px-4">
           <SectionHeading
             eyebrow="Our Promise"

@@ -43,6 +43,7 @@ const Reviews: React.FC = () => {
   return (
     <div className="pt-20 min-h-screen bg-ivory">
       <PageHero
+        compact
         eyebrow="Kind Words"
         backdrop={<ReviewsBackdrop />}
         title={
@@ -53,7 +54,7 @@ const Reviews: React.FC = () => {
         subtitle="The joy and confidence of my clients is the greatest testament to my work"
       >
         {/* Rating summary */}
-        <div className="mt-7 sm:mt-9 inline-flex items-center gap-3 rounded-full border border-sand bg-ivory/80 px-5 py-2.5 shadow-soft backdrop-blur-sm">
+        <div className="mt-4 sm:mt-5 inline-flex items-center gap-3 rounded-full border border-sand bg-ivory/80 px-5 py-2.5 shadow-soft backdrop-blur-sm">
           <span className="flex">
             {[...Array(5)].map((_, i) => (
               <Star key={i} className="h-4 w-4 text-mocha fill-current" />
@@ -67,7 +68,7 @@ const Reviews: React.FC = () => {
       </PageHero>
 
       {/* Reviews slider: new Google reviews appear automatically; older ones live in data/reviews.ts */}
-      <section className="container mx-auto px-4 pt-8 pb-8 sm:pt-10 md:pb-12 md:max-w-[90%]">
+      <section className="container mx-auto px-4 pt-4 pb-8 sm:pt-5 md:pb-12 md:max-w-[90%]">
         <TestimonialSlider testimonials={testimonials} rows={2} />
         <div className="mt-2 text-center">
           <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="btn-outline">
