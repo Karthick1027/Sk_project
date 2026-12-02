@@ -5,31 +5,40 @@ import { ContactBackdrop } from '../components/PageBackdrops';
 import SectionHeading from '../components/SectionHeading';
 import StudioMapBackdrop from '../components/StudioMapBackdrop';
 
+const studioOwners = [
+  { name: 'Srinithi A', roles: 'Founder | Professional Makeup Artist | Mentor' },
+  { name: 'Karthikeyan N', roles: 'Co-Founder | Business Director' },
+];
+
 const Contact: React.FC = () => {
   const contactMethods = [
     {
       href: 'tel:+918668038093',
-      icon: <Phone className="w-6 h-6" />,
-      title: 'Call Me',
+      icon: Phone,
+      iconClass: 'bg-champagne/40 text-cocoa',
+      title: 'Call the Studio',
       value: '+91 8668038093',
       note: 'Call for appointment availability',
       external: false
     },
     {
       href: 'https://instagram.com/srinithimakeupartist',
-      icon: <Instagram className="w-6 h-6" />,
-      title: 'Follow Me',
+      icon: Instagram,
+      iconClass: 'bg-blush/70 text-cocoa',
+      title: 'Instagram',
       value: '@srinithimakeupartist',
       note: 'Daily beauty inspiration',
       external: true
     },
     {
       href: 'https://wa.me/918668038093',
-      icon: <MessageCircle className="w-6 h-6" />,
-      title: 'WhatsApp Me',
+      icon: MessageCircle,
+      iconClass: 'bg-champagne/15 text-champagne',
+      title: 'WhatsApp',
       value: '+91 8668038093',
       note: 'Quick responses & booking',
-      external: true
+      external: true,
+      featured: true
     }
   ];
 
@@ -59,21 +68,25 @@ const Contact: React.FC = () => {
               </div>
 
               {/* Contact Methods */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid gap-3 lg:grid-cols-3 lg:gap-4">
                 {contactMethods.map((method) => (
                   <a
                     key={method.title}
                     href={method.href}
                     {...(method.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="flex items-center gap-4 p-5 md:flex-col md:items-start lg:p-6 bg-ivory border border-sand/70 rounded-2xl shadow-soft hover:shadow-luxe hover:border-champagne transition-all duration-300 group"
+                    className={`flex items-start gap-3 rounded-2xl border p-4 shadow-soft transition-[border-color,box-shadow,transform] duration-300 hover:border-mocha/70 hover:shadow-luxe focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cocoa focus-visible:ring-offset-2 focus-visible:ring-offset-ivory motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none sm:gap-4 sm:p-5 ${
+                      method.featured
+                        ? 'border-chocolate bg-gradient-to-br from-chocolate to-cocoa text-ivory'
+                        : 'border-sand bg-gradient-to-br from-ivory to-beige text-chocolate'
+                    }`}
                   >
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-chocolate text-champagne rounded-full flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                      {method.icon}
-                    </div>
-                    <div className="flex-1 min-w-0 w-full">
-                      <h3 className="font-inter text-xs font-semibold uppercase tracking-[0.25em] text-mocha">{method.title}</h3>
-                      <p className="font-playfair text-lg sm:text-xl text-chocolate mt-1 break-words">{method.value}</p>
-                      <p className="font-inter text-sm text-ink">{method.note}</p>
+                    <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${method.iconClass}`}>
+                      <method.icon aria-hidden="true" className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-playfair text-xl font-medium leading-tight sm:text-2xl">{method.title}</h3>
+                      <p className="mt-1 break-words font-inter text-sm font-semibold sm:text-base">{method.value}</p>
+                      <p className="mt-1.5 font-inter text-sm leading-snug opacity-80">{method.note}</p>
                     </div>
                   </a>
                 ))}
@@ -107,14 +120,17 @@ const Contact: React.FC = () => {
                   <h3 className="font-playfair text-2xl font-medium text-chocolate">SK Bridal Studio Owners</h3>
                 </div>
                 <dl className="divide-y divide-sand font-inter">
-                  <div className="py-3">
-                    <dt className="font-semibold text-chocolate">Srinithi A</dt>
-                    <dd className="mt-1 text-sm sm:text-base leading-relaxed text-ink">Founder | Lead Makeup Artist | Mentor | Entrepreneur</dd>
-                  </div>
-                  <div className="py-3">
-                    <dt className="font-semibold text-chocolate">Karthikeyan N</dt>
-                    <dd className="mt-1 text-sm sm:text-base leading-relaxed text-ink">Co-Founder | Business Director | Entrepreneur</dd>
-                  </div>
+                  {studioOwners.map(({ name, roles }) => (
+                    <div key={name} className="py-3">
+                      <dt className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-semibold text-chocolate">
+                        <span>{name}</span>
+                        <span className="rounded-full border border-champagne bg-ivory/70 px-2.5 py-0.5 text-xs font-medium leading-5 text-cocoa">
+                          Entrepreneur
+                        </span>
+                      </dt>
+                      <dd className="mt-1 text-sm leading-relaxed text-ink sm:text-base">{roles}</dd>
+                    </div>
+                  ))}
                 </dl>
               </div>
               </div>
@@ -135,15 +151,15 @@ const Contact: React.FC = () => {
             className="mb-8 md:mb-10"
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div className="space-y-6">
-              <div className="flex items-start gap-4 card p-5 sm:p-6">
-                <div className="w-12 h-12 shrink-0 bg-sand text-cocoa rounded-full flex items-center justify-center">
+          <div className="grid gap-4 lg:grid-cols-2 lg:gap-8">
+            <div className="flex flex-col gap-4">
+              <div className="card flex items-start gap-3 p-4 sm:p-5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sand text-cocoa">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-inter text-xs font-semibold uppercase tracking-[0.25em] text-mocha mb-2">Studio Address</h3>
-                  <p className="font-playfair text-lg text-chocolate leading-relaxed">
+                  <h3 className="mb-1.5 font-inter text-xs font-semibold uppercase tracking-[0.25em] text-mocha">Studio Address</h3>
+                  <p className="font-playfair text-lg leading-snug text-chocolate">
                     56, 11th Cross street,<br />
                     Prakash nagar, Thiruninravur<br />
                     Chennai, 602024
@@ -151,9 +167,9 @@ const Contact: React.FC = () => {
                 </div>
               </div>
 
-              <div className="card p-5 sm:p-7">
-                <h4 className="font-playfair text-2xl font-medium text-chocolate mb-5">What to Expect</h4>
-                <ul className="space-y-4 font-inter text-ink">
+              <div className="card flex-1 p-4 sm:p-5">
+                <h3 className="mb-3 font-playfair text-2xl font-medium text-chocolate">What to Expect</h3>
+                <ul className="space-y-2 font-inter text-sm text-ink sm:text-base">
                   {[
                     'Professional lighting for perfect makeup application',
                     'High-end makeup products and tools',
@@ -161,7 +177,7 @@ const Contact: React.FC = () => {
                     'Free parking available'
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-3">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-beige border border-champagne">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-champagne bg-beige">
                         <Check className="w-3.5 h-3.5 text-cocoa" />
                       </span>
                       <span>{item}</span>
@@ -172,17 +188,14 @@ const Contact: React.FC = () => {
             </div>
 
             {/* Embedded Google Map */}
-            <div className="rounded-2xl overflow-hidden shadow-luxe border-4 border-ivory">
+            <div className="relative min-h-72 overflow-hidden rounded-2xl border-4 border-ivory shadow-luxe sm:min-h-96 lg:min-h-[22rem]">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3885.477101878278!2d80.04585987484434!3d13.132277787198033!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a528927b98383a9%3A0x3c986555f3a183ad!2sSrinithi%20Makeup%20Artist!5e0!3m2!1sen!2sin!4v1750842139765!5m2!1sen!2sin"
-                width="100%"
-                height="400"
-                style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 title="SK Bridal Studio Location"
-                className="w-full h-72 sm:h-96 grayscale-[30%] sepia-[15%]"
+                className="absolute inset-0 h-full w-full border-0 grayscale-[30%] sepia-[15%]"
               ></iframe>
 
             </div>

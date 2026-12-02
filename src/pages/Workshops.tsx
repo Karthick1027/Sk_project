@@ -482,7 +482,7 @@ const Workshops: React.FC = () => {
         <div aria-hidden="true" className="pointer-events-none absolute -top-40 -left-32 h-96 w-96 rounded-full bg-blush/50 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-champagne/30 blur-3xl" />
 
-        <div className="relative container mx-auto grid items-center gap-12 px-4 pt-6 pb-8 sm:pt-14 sm:pb-14 md:max-w-[90%] lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-16 lg:pb-6">
+        <div className="relative container mx-auto grid items-center gap-12 px-4 pt-5 pb-8 sm:pt-9 sm:pb-14 md:max-w-[90%] lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-8 lg:pb-6">
           <div className="text-center lg:text-left animate-fade-in">
             <span className="inline-flex items-center gap-2.5 rounded-full border border-champagne bg-ivory/80 px-4 py-2 font-inter text-[11px] font-semibold uppercase tracking-[0.3em] text-cocoa">
               <span className="relative flex h-2 w-2">
