@@ -31,7 +31,7 @@ export default function BridalAvailability({ onContinue, bookingFlow = false, op
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => { if (openRequest) dialog.current?.showModal(); }, [openRequest]);
   const nextId = useRef(2);
-  const latestKey = useRef(new Map<number, string>());
+  const latestRequest = useRef(new Map<number, { key: string }>());
   const [events, setEvents] = useState<AvailabilityEvent[]>([{ id: 1, eventDate: '', occasion: 'Muhurtham', session: 'Morning' }]);
   const [availability, setAvailability] = useState<Record<number, EventAvailability>>({});
   const [venue, setVenue] = useState('');
@@ -43,23 +43,24 @@ export default function BridalAvailability({ onContinue, bookingFlow = false, op
 
   useEffect(() => {
     const activeIds = new Set(events.map(event => event.id));
-    for (const id of latestKey.current.keys()) if (!activeIds.has(id)) latestKey.current.delete(id);
+    for (const id of latestRequest.current.keys()) if (!activeIds.has(id)) latestRequest.current.delete(id);
 
     events.forEach(event => {
       const key = selectionKey(event);
       if (!validDate(event.eventDate)) {
-        latestKey.current.delete(event.id);
+        latestRequest.current.delete(event.id);
         return;
       }
-      if (latestKey.current.get(event.id) === key) return;
-      latestKey.current.set(event.id, key);
+      if (latestRequest.current.get(event.id)?.key === key) return;
+      const request = { key };
+      latestRequest.current.set(event.id, request);
       setAvailability(previous => ({ ...previous, [event.id]: { key, state: 'loading' } }));
       void checkBridalAvailability(event.eventDate, event.occasion, event.session).then(result => {
-        if (latestKey.current.get(event.id) === key) {
+        if (latestRequest.current.get(event.id) === request) {
           setAvailability(previous => ({ ...previous, [event.id]: { key, state: result.available ? 'available' : 'booked' } }));
         }
       }).catch(() => {
-        if (latestKey.current.get(event.id) === key) {
+        if (latestRequest.current.get(event.id) === request) {
           setAvailability(previous => ({ ...previous, [event.id]: { key, state: 'error' } }));
         }
       });
@@ -149,7 +150,7 @@ export default function BridalAvailability({ onContinue, bookingFlow = false, op
     if (state === 'loading') return <span className="inline-flex items-center gap-2"><Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />Checking {entry.session.toLowerCase()} availability…</span>;
     if (state === 'available') return <span className="inline-flex items-center gap-2"><CheckCircle2 aria-hidden="true" className="h-4 w-4" />Available for {entry.session.toLowerCase()}</span>;
     if (state === 'booked') return <span className="inline-flex items-center gap-2"><XCircle aria-hidden="true" className="h-4 w-4" />{entry.session === 'Full Day' ? 'Full day is blocked. Choose another date or session.' : entry.session + ' is booked. Choose another session or date.'}</span>;
-    return <span className="flex flex-wrap items-center gap-2"><AlertCircle aria-hidden="true" className="h-4 w-4" />Unable to check availability. <button type="button" className="underline underline-offset-2" onClick={() => { latestKey.current.delete(entry.id); setEvents(previous => previous.map(item => item.id === entry.id ? { ...item } : item)); }}>Check again</button></span>;
+    return <span className="flex flex-wrap items-center gap-2"><AlertCircle aria-hidden="true" className="h-4 w-4" />Unable to check availability. <button type="button" className="underline underline-offset-2" onClick={() => { latestRequest.current.delete(entry.id); setEvents(previous => previous.map(item => item.id === entry.id ? { ...item } : item)); }}>Check again</button></span>;
   };
 
   const statusTone = (entry: AvailabilityEvent) => {

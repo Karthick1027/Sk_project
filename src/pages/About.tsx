@@ -44,12 +44,12 @@ const About: React.FC = () => {
               </h1>
               <div className="ornament mt-4 mx-auto lg:mx-0" />
               <p className="font-inter text-base sm:text-lg md:text-xl text-ink mt-4 mb-5 sm:mb-6 leading-relaxed">
-                Over 4 years into my professional makeup journey, which began in July 2022, I truly believe that beauty is not just about
+                Over 5 years into my professional makeup journey, which began in July 2022, I truly believe that beauty is not just about
                 looking good - it's about feeling confident, radiant, and authentically yourself.
               </p>
               <div className="grid w-full sm:inline-grid sm:w-auto grid-cols-3 divide-x divide-sand card">
                 {[
-                  { value: '4+', label: 'Years Experience' },
+                  { value: '5+', label: 'Years Experience' },
                   { value: '230+', label: 'Happy Brides' },
                   { value: '5+', label: 'Students Trained' },
                 ].map((stat) => (

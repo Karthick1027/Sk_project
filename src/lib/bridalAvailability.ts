@@ -2,7 +2,7 @@ import { postWorkshopAction } from './workshopPayment';
 
 // Availability runs in the studio's booking automation deployment.
 // Workshop order creation and verification keep their existing endpoint.
-export const BRIDAL_AVAILABILITY_API_URL = 'https://script.google.com/macros/s/AKfycbzj1dDVfYQt-zOTTdkV8fTegusSdISJZHUr4RuzHPc5gwWnUCcE77NToadNgrWsNYgQlw/exec';
+export const BRIDAL_AVAILABILITY_API_URL = 'https://script.google.com/macros/s/AKfycbztlPEXAafj0XgcgGG7e7MdIl_d-udTmLuOiEJLCF2VS5eVkt3Lw07rveoi_2Wt3tYr7Q/exec';
 
 export const BRIDAL_AVAILABILITY_OCCASIONS = ['Muhurtham', 'Reception', 'Engagement', 'Baby Shower', 'Puberty Ceremony'] as const;
 export const BRIDAL_SESSIONS = ['Morning', 'Evening', 'Full Day'] as const;

@@ -20,7 +20,7 @@ function client(response) {
 test('availability client sends the POST action to the studio booking deployment', async () => {
   const result = { ok: true, available: true, date: '2027-01-20', session: 'Morning', status: 'AVAILABLE' };
   const { api, calls, endpoints } = client(result);
-  assert.equal(api.BRIDAL_AVAILABILITY_API_URL, 'https://script.google.com/macros/s/AKfycbzj1dDVfYQt-zOTTdkV8fTegusSdISJZHUr4RuzHPc5gwWnUCcE77NToadNgrWsNYgQlw/exec');
+  assert.equal(api.BRIDAL_AVAILABILITY_API_URL, 'https://script.google.com/macros/s/AKfycbztlPEXAafj0XgcgGG7e7MdIl_d-udTmLuOiEJLCF2VS5eVkt3Lw07rveoi_2Wt3tYr7Q/exec');
   assert.deepEqual(await api.checkBridalAvailability('2027-01-20', 'Muhurtham', 'Morning'), result);
   assert.deepEqual(endpoints, [api.BRIDAL_AVAILABILITY_API_URL]);
   assert.deepEqual(JSON.parse(JSON.stringify(calls)), [{ action: 'check_bridal_availability', date: '2027-01-20', occasion: 'Muhurtham', session: 'Morning' }]);
