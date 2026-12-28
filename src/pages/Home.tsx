@@ -229,7 +229,7 @@ const Home: React.FC = () => {
             <Counter
               end={yearsOfArtistry}
               duration={1500}
-              label="Years of Artistry"
+              label="Years of Experience"
               icon={<Award className="w-6 h-6" />}
             />
             <Counter
