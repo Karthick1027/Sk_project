@@ -39,7 +39,7 @@ export default {
         glow: '0 0 6px rgba(201, 107, 107, 0.6)',
       },
       animation: {
-        'fade-in': 'fadeIn 0.7s ease-out both',
+        'fade-in': 'fadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
         'float': 'float 4s ease-in-out infinite',
         'swing': 'swing 5s ease-in-out infinite',
         'petal': 'petal 15s linear infinite',
@@ -53,12 +53,12 @@ export default {
       },
       keyframes: {
         fadeIn: {
-          '0%': { opacity: '0', transform: 'translateY(12px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
+          '0%': { opacity: '0', transform: 'translate3d(0, 12px, 0)' },
+          '100%': { opacity: '1', transform: 'translate3d(0, 0, 0)' },
         },
         float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
+          '0%, 100%': { transform: 'translate3d(0, 0, 0)' },
+          '50%': { transform: 'translate3d(0, -10px, 0)' },
         },
         swing: {
           '0%, 100%': { transform: 'rotate(-3deg)' },
@@ -66,12 +66,12 @@ export default {
         },
         // Content is rendered twice, so sliding by half loops seamlessly
         marquee: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
+          '0%': { transform: 'translate3d(0, 0, 0)' },
+          '100%': { transform: 'translate3d(-50%, 0, 0)' },
         },
         giftPop: {
-          '0%': { opacity: '0', transform: 'translateY(24px) scale(0.6)' },
-          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+          '0%': { opacity: '0', transform: 'translate3d(0, 24px, 0) scale(0.6)' },
+          '100%': { opacity: '1', transform: 'translate3d(0, 0, 0) scale(1)' },
         },
         // Each piece sets --x/--y (burst offset) and --r (spin); it bursts out, then drifts down and fades
         confetti: {
@@ -99,11 +99,11 @@ export default {
           '50%': { transform: 'rotateX(-3deg) rotateY(9deg)' },
         },
         petal: {
-          '0%': { transform: 'translate(0, 0) rotate(0deg)', opacity: '0' },
+          '0%': { transform: 'translate3d(0, 0, 0) rotate(0deg)', opacity: '0' },
           '10%': { opacity: '0.9' },
-          '50%': { transform: 'translate(36px, 260px) rotate(170deg)' },
+          '50%': { transform: 'translate3d(36px, 260px, 0) rotate(170deg)' },
           '85%': { opacity: '0.7' },
-          '100%': { transform: 'translate(-12px, 520px) rotate(340deg)', opacity: '0' },
+          '100%': { transform: 'translate3d(-12px, 520px, 0) rotate(340deg)', opacity: '0' },
         }
       }
     },

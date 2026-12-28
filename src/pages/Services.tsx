@@ -233,7 +233,7 @@ const Services: React.FC = () => {
         <div className="border-y border-sand bg-beige/50 py-8 sm:py-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           {/* Longer list than the shared 55s marquee was tuned for, so slow it to keep the same pace */}
           <ul
-            className="flex w-max animate-marquee items-center hover:[animation-play-state:paused] motion-reduce:animate-none"
+            className="flex w-max animate-marquee will-change-transform items-center hover:[animation-play-state:paused] motion-reduce:animate-none"
             style={{ animationDuration: '80s' }}
           >
             {[...brands, ...brands].map((b, i) => (

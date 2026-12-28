@@ -554,7 +554,7 @@ const Workshops: React.FC = () => {
 
       {/* Topic ribbon */}
       <div className="overflow-hidden bg-chocolate py-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-        <ul className="flex w-max animate-marquee items-center motion-reduce:animate-none">
+        <ul className="flex w-max animate-marquee will-change-transform items-center motion-reduce:animate-none">
           {[...marqueeItems, ...marqueeItems].map((item, i) => (
             <li
               key={`${item}-${i}`}

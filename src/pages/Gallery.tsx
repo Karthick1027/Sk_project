@@ -5,13 +5,13 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import studentSuccess from "../images/studentSuccess.png";
+import studentSuccess from "../images/gallery/opt_student_success.jpg";
 import Garden_wedding from "../images/Garden_wedding.jpeg";
 import Reception from "../images/Reception.jpeg";
-import Special_Occasion from "../images/Special_Occasion.JPEG";
-import Classic_Bridal from "../images/Classic_Bridal.jpeg";
-import Glamorous from "../images/Glamorous.jpg";
-import Bridal_Look from "../images/Bridal_Look.jpeg";
+import Special_Occasion from "../images/gallery/opt_special_occasion.jpg";
+import Classic_Bridal from "../images/gallery/opt_classic_bridal.jpg";
+import Glamorous from "../images/gallery/opt_glamorous.jpg";
+import Bridal_Look from "../images/gallery/opt_bridal_look.jpg";
 
 interface GalleryImage {
   id: number;
@@ -29,7 +29,7 @@ interface Category {
 }
 
 // Client shoot photos, web-optimised copies of the originals (src/images/IMG_*.jpeg / .CR3)
-const clientPhotos = import.meta.glob<string>('../images/gallery/*.jpg', { eager: true, import: 'default' });
+const clientPhotos = import.meta.glob<string>('../images/gallery/client_*.jpg', { eager: true, import: 'default' });
 const clientPhoto = (num: number) => clientPhotos[`../images/gallery/client_${num}.jpg`];
 
 const WHATSAPP_URL = 'https://wa.me/918668038093';
@@ -41,7 +41,7 @@ const categories: Category[] = [
   { name: 'Muhurtham', tagline: 'Traditional & Timeless Looks', icon: Gem, cover: clientPhoto(2155) },
   { name: 'Reception', tagline: 'Elegant & Modern Styles', icon: Crown, cover: clientPhoto(2130) },
   { name: 'Engagement', tagline: 'Soft & Romantic Looks', icon: Heart, cover: clientPhoto(2144) },
-  { name: 'Babyshower', tagline: 'Graceful & Comfortable', icon: Baby, cover: clientPhoto(2148) },
+  { name: 'Baby Shower', tagline: 'Graceful & Comfortable', icon: Baby, cover: clientPhoto(2148) },
   { name: 'Events', tagline: 'For All Special Occasions', icon: PartyPopper, cover: clientPhoto(2175) },
   { name: 'Hairstyles', tagline: 'Braids · Buns · Waves', icon: Flower2, cover: clientPhoto(2167) },
   { name: 'Bridal Class', tagline: 'Learn · Practice · Grow', icon: GraduationCap, cover: clientPhoto(2133) },
@@ -64,7 +64,7 @@ const clientShoots: [number, string, string, string][] = [
   [2145, 'Engagement', 'Floral Wall Elegance', 'A graceful full-length look against a wall of white roses'],
   [2146, 'Engagement', 'Regal Repose', 'Effortless elegance with a long-lasting, camera-ready finish'],
   [2147, 'Engagement', 'Graceful Gaze', 'Soft contour and luminous skin for a timeless engagement portrait'],
-  [2148, 'Babyshower', 'Blush Lehenga Glam', 'Pastel pink lehenga paired with soft curls and a radiant, camera-ready base'],
+  [2148, 'Baby Shower', 'Blush Lehenga Glam', 'Pastel pink lehenga paired with soft curls and a radiant, camera-ready base'],
   [2149, 'Muhurtham', 'Maroon & Mustard Bride', 'Rich silk saree with a warm, glowing bridal base and temple jewellery'],
   [2150, 'Events', 'Golden Hour Drama', 'Dramatic light and shadow showing off a luminous, sculpted finish'],
   [2151, 'Muhurtham', 'Final Touches', 'Perfecting the bridal look moments before she steps out'],

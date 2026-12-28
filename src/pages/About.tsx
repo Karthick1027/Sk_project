@@ -1,3 +1,4 @@
+import { yearsOfArtistry } from '../yearsOfArtistry';
 import React from 'react';
 import { Award, Heart, Users, BookOpen, Sparkles, CalendarHeart } from 'lucide-react';
 import srinithiPic from '../../src/images/srinithi_portrait.jpg';
@@ -44,12 +45,11 @@ const About: React.FC = () => {
               </h1>
               <div className="ornament mt-4 mx-auto lg:mx-0" />
               <p className="font-inter text-base sm:text-lg md:text-xl text-ink mt-4 mb-5 sm:mb-6 leading-relaxed">
-                Over 5 years into my professional makeup journey, which began in July 2022, I truly believe that beauty is not just about
-                looking good - it's about feeling confident, radiant, and authentically yourself.
+                I began working as a professional makeup artist in July 2022. My goal is to help you feel confident, radiant, and true to yourself.
               </p>
               <div className="grid w-full sm:inline-grid sm:w-auto grid-cols-3 divide-x divide-sand card">
                 {[
-                  { value: '5+', label: 'Years Experience' },
+                  { value: yearsOfArtistry + '+', label: 'Years of Artistry' },
                   { value: '230+', label: 'Happy Brides' },
                   { value: '5+', label: 'Students Trained' },
                 ].map((stat) => (
@@ -61,12 +61,14 @@ const About: React.FC = () => {
               </div>
             </div>
             <div className="relative mx-auto w-[calc(100%-2.5rem)] max-w-sm sm:max-w-md lg:max-w-sm xl:max-w-md 2xl:max-w-lg">
-              <Mandala className="pointer-events-none absolute left-1/2 top-[42%] w-[150%] max-w-none -translate-x-1/2 -translate-y-1/2 text-mocha opacity-25 animate-[spin_160s_linear_infinite] motion-reduce:animate-none lg:top-1/2 lg:w-[112%] lg:opacity-[0.14] lg:animate-none" />
+              <Mandala className="pointer-events-none absolute left-1/2 top-[42%] w-[150%] max-w-none -translate-x-1/2 -translate-y-1/2 text-mocha opacity-25 animate-[mandala-spin_160s_linear_infinite] motion-reduce:animate-none lg:top-1/2 lg:w-[112%] lg:opacity-[0.14] lg:animate-none" />
               <div className="absolute inset-0 -translate-x-5 translate-y-5 rounded-t-full border border-champagne" />
               <div className="relative overflow-hidden rounded-t-full shadow-luxe bg-sand">
                 <img
                   src={srinithiPic}
                   alt="Srinithi - Professional Makeup Artist"
+                  fetchPriority="high"
+                  decoding="sync"
                   className="w-full h-[24rem] sm:h-[28rem] lg:h-[440px] xl:h-[480px] 2xl:h-[540px] object-cover object-[50%_15%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-chocolate/25 via-transparent to-transparent"></div>
@@ -100,7 +102,7 @@ const About: React.FC = () => {
               My journey into the world of makeup began with a deep passion that grew within me from a young age. What started as a fascination soon became a dream to make people feel confident, beautiful, and special through my work.
             </p>
             <p>
-            After completing my studies, my husband, Karthikeyan, became my biggest support system. From the very beginning of our 10-year journey of love, he believed in my talent and encouraged me to pursue makeup as a profession. His constant motivation helped me take the first step toward becoming a certified professional makeup artist, and in <span className='font-semibold text-chocolate'>July 2022</span>, my professional makeup journey officially began.
+            After I completed my studies, my husband, Karthikeyan, became my biggest support system. From the very beginning of our 10-year journey of love, he believed in my talent and encouraged me to pursue makeup as a profession. His constant motivation helped me take the first step toward becoming a certified professional makeup artist, and in <span className='font-semibold text-chocolate'>July 2022</span>, my professional makeup journey officially began.
             </p>
             <p>
             Our journey together has not always been easy. We have faced many challenges, including financial struggles and medical difficulties. Despite everything, we stood strong, supporting each other through every situation. While I was working night shifts to support our financial needs, I also continued building my career in makeup with dedication and determination. At the same time, Karthikeyan, working in the IT field, managed both our responsibilities and supported my dreams without hesitation.

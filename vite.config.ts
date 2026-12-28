@@ -42,6 +42,16 @@ export default defineConfig({
       `data:image/png;base64,${readFileSync(new URL('./public/Sk_logo_black.png', import.meta.url)).toString('base64')}`,
     ),
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'firebase-vendor': ['firebase/app', 'firebase/analytics'],
+        },
+      },
+    },
+  },
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
