@@ -190,7 +190,9 @@ const submit = async () => { document.querySelector('form').dispatchEvent(new Ev
     qa.mode = 'success';
     [...document.querySelectorAll('dialog button')].find(button => button.textContent === 'Retry Verification').click();
     await delay(); await delay(); await delay(); await delay();
-    assert(document.getElementById('payment-result-title')?.textContent === 'Payment Verified', 'Success appears only after backend verification and confirmed saving');
+    assert(document.getElementById('payment-result-title')?.textContent === 'Congratulations!', 'Success appears only after backend verification and confirmed saving');
+    const welcome = document.getElementById('payment-result-description').textContent;
+    assert(welcome.includes('Your seat is confirmed') && welcome.includes('WhatsApp soon'), 'Registered students see confirmation and WhatsApp next steps');
     assert(qa.orders === orderCount && qa.verifications === 4 && qa.checkouts === checkoutsBefore500 + 2, 'Verification retries never create another order or open Checkout again');
     assert(sessionStorage.getItem('sk-workshop-pending-payment') === null, 'Confirmed success clears the recovery receipt');
     assert(document.querySelector('dialog').textContent.includes('500'), 'Verified success displays the actual amount');
