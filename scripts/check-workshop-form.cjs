@@ -196,7 +196,11 @@ const submit = async () => { document.querySelector('form').dispatchEvent(new Ev
     assert(qa.orders === orderCount && qa.verifications === 4 && qa.checkouts === checkoutsBefore500 + 2, 'Verification retries never create another order or open Checkout again');
     assert(sessionStorage.getItem('sk-workshop-pending-payment') === null, 'Confirmed success clears the recovery receipt');
     assert(document.querySelector('dialog').textContent.includes('500'), 'Verified success displays the actual amount');
-    [...document.querySelectorAll('dialog button')].find(button => button.textContent === 'Continue to Workshop').click(); await delay();
+    history.replaceState(history.state, '', '/workshops?source=test#registration');
+    const continueLink = document.querySelector('dialog a[href="/workshops"]');
+    assert(continueLink?.textContent === 'Continue to Workshop', 'Success links to the workshop page');
+    continueLink.click(); await delay();
+    assert(location.href === location.origin + '/workshops' && !document.querySelector('dialog[open]'), 'Continue closes the popup and navigates to the clean workshop URL');
     assert(document.querySelector('[name="email"]').value === '' && document.querySelector('[name="amount"]').value === '500', 'Form resets after confirmed success is dismissed');
     assert(proofInput.files.length === 0 && !document.querySelector('img[alt="Selected payment proof preview"]'), 'Confirmed form reset clears the local proof and preview');
     document.body.dataset.qa = 'passed';

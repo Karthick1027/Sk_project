@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { AlertCircle, Check, X } from 'lucide-react';
 import './WorkshopPaymentDialog.css';
 import { formatPaymentAmount } from '../lib/workshopPayment';
@@ -50,7 +51,7 @@ export default function WorkshopPaymentDialog({ result, detail, course, amount, 
         </dl>
       </> : pending && <p className="mt-3 text-sm leading-relaxed text-cocoa">Keep your payment receipt. Retrying verification does not create another payment. Contact SK Bridal Studio if confirmation remains unavailable.</p>}
       <div className="relative mt-6 flex flex-col gap-3">
-        {success ? <button type="button" className="btn-primary w-full !whitespace-normal" onClick={onClose}>Continue to Workshop</button> : <>
+        {success ? <Link to="/workshops" replace className="btn-primary w-full !whitespace-normal" onClick={onClose}>Continue to Workshop</Link> : <>
           {!reviewRequired && <button type="button" className="btn-primary w-full" onClick={onRetry}>{pending ? 'Retry Verification' : 'Try Again'}</button>}
           <button type="button" className="btn-outline w-full" onClick={onClose}>Close</button>
         </>}
