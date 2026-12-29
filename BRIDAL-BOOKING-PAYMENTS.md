@@ -34,7 +34,7 @@ A deterministic booking reference and the Apps Script lock reuse existing links 
 
 ### Activate this backend before publishing the frontend
 
-1. Replace the existing main script with the complete updated `WorkshopRegistrations.gs` in the Apps Script project serving `BRIDAL_AVAILABILITY_API_URL`. It now includes the payment-link helpers. If `BridalPaymentLinks.gs` already exists in the editor, replace it with the local comment-only copy to avoid duplicate function definitions.
+1. Replace the existing main script with the complete updated `WorkshopRegistrations.gs` in the Apps Script project serving `WORKSHOP_API_URL`. It now includes the payment-link helpers. If `BridalPaymentLinks.gs` already exists in the editor, replace it with the local comment-only copy to avoid duplicate function definitions.
 2. Keep the studio's matching Razorpay key pair in that project's Script Properties. Use test credentials for owner-run acceptance before using live credentials. Do not place secrets in frontend files or chat.
 3. Save and deploy a New version of that existing Web App, preserving its URL and execution/access settings.
 4. Send the read-only `bridal_payment_link_status` POST action. It must return `api: bridal-payment-links-v1`, `checkoutProfile: standard-checkout-v1` and `ready: true`. An absent or different `checkoutProfile` means Standard Checkout is not confirmed deployed. This checks deployment capability and credential presence; it does not prove a live payment or create a link.

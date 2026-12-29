@@ -1,5 +1,4 @@
 import { postWorkshopAction, WorkshopApiError, type PaymentProof } from './workshopPayment';
-import { BRIDAL_AVAILABILITY_API_URL } from './bridalAvailability';
 import { bridalAdvanceTotal, validateBridalEnquiry, type BridalEnquiry } from './bridalEnquiry';
 
 export interface BridalCheckoutOrder { orderId: string; keyId: string; amount: number; currency: 'INR' }
@@ -19,7 +18,7 @@ export async function createBridalCheckout(booking: BridalEnquiry): Promise<Brid
   if (Object.keys(validateBridalEnquiry(booking)).length) throw new Error('Please check your booking details before paying.');
   let data: Record<string, unknown>;
   try {
-    data = await postWorkshopAction({ action: 'create_bridal_checkout', booking, availabilityConfirmed: true, detailsSent: true }, BRIDAL_AVAILABILITY_API_URL);
+    data = await postWorkshopAction({ action: 'create_bridal_checkout', booking, availabilityConfirmed: true, detailsSent: true });
   } catch (error) {
     if (error instanceof WorkshopApiError && error.diagnostics.code === 'UNKNOWN_ACTION') throw new Error('Secure checkout is temporarily unavailable. Please contact SK Bridal Studio. Payment has not started.');
     throw error;
@@ -29,6 +28,6 @@ export async function createBridalCheckout(booking: BridalEnquiry): Promise<Brid
 }
 export async function verifyBridalCheckout(receipt: BridalCheckoutReceipt): Promise<void> {
   const { proof } = receipt;
-  const data = await postWorkshopAction({ action: 'verify_bridal_checkout', orderId: proof.razorpay_order_id, paymentId: proof.razorpay_payment_id, signature: proof.razorpay_signature }, BRIDAL_AVAILABILITY_API_URL);
+  const data = await postWorkshopAction({ action: 'verify_bridal_checkout', orderId: proof.razorpay_order_id, paymentId: proof.razorpay_payment_id, signature: proof.razorpay_signature });
   if (data.ok !== true || data.verified !== true || data.amount !== receipt.amount || data.currency !== 'INR' || data.orderId !== proof.razorpay_order_id || data.paymentId !== proof.razorpay_payment_id) throw new Error('Payment verification is pending. Do not pay again; retry verification or contact SK Bridal Studio.');
 }
