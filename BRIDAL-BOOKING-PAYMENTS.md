@@ -90,3 +90,14 @@ node scripts/check-bridal-payment.cjs "C:\Program Files (x86)\Microsoft\Edge\App
 ```
 
 Use Razorpay Test Mode for owner-run end-to-end verification after deployment. Session storage keeps the actual signed receipt for recovery on that browser tab. If a customer is charged but closes the page before Checkout returns its receipt, the studio must reconcile the payment in Razorpay before asking them to retry. This flow does not implement a webhook or unattended booking confirmation.
+
+## Automatic payment receipts
+
+The current workshop and bridal standard checkout handlers queue an advance receipt after server verification. A captured payment whose browser never calls verification requires reconciliation. There is no webhook or automatic backfill. No separate Firebase release is needed.
+
+1. Open the Apps Script project whose **Manage deployments** entry matches WORKSHOP_API_URL in src/lib/workshopPayment.ts. Compare with the current editor source and preserve any other automations. Merge the updated WorkshopRegistrations.gs into the existing handler file, avoiding duplicate functions.
+2. As the deploying account, run setupStudioReceipts once and authorize email, spreadsheet, network and trigger access. Check that the SK Payment Receipts tab and one five-minute sendStudioReceipts trigger exist. Restrict spreadsheet editing to trusted staff. The queue contains customer details, and new bridal order notes include customer name, email and venue.
+3. Verify PDF rendering and mail permissions using a controlled studio test. Test-mode orders are marked Test and never automatically mailed. To test delivery, use only a sample with your own studio email and change its Test status to Pending. Run sendStudioReceipts. Inspect the attachment, logo and terms. Publish a new version on the existing web app deployment, keeping its URL and access settings.
+4. Sent means MailApp accepted the message. Review or stale Processing rows require a manual delivery check before resetting to Pending. A quota shortage defers sending. PDF preparation errors retry up to three times. Check execution logs for missing queue entries and reconcile by payment ID. Avoid sorting or editing the queue while it runs.
+
+Run node --test google-apps-script/StudioReceipts.test.cjs to exercise mocked delivery. Set SK_RECEIPT_PREVIEW to an existing folder to also render sample HTML with fictional details.

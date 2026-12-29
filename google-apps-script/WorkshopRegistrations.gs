@@ -810,7 +810,9 @@ function verifyWorkshopPayment_(request) {
     }
 
     try {
-      return saveVerifiedRegistration_(row, registration, orderId, paymentId, expectedAmountPaise);
+      const saved = saveVerifiedRegistration_(row, registration, orderId, paymentId, expectedAmountPaise);
+      queueStudioReceipt_(payment, registration);
+      return saved;
     } catch (error) {
       const failure = backendError_("REGISTRATION_SAVE_FAILED", "Your payment was captured, but the registration update could not be confirmed. Contact SK Bridal Studio with your payment ID. Do not pay again; retry only verification.");
       failure.verified = true;
@@ -1437,7 +1439,12 @@ function createBridalCheckout_(request) {
     let order = findOrder();
     if (!order) {
       try {
-        order = razorpayRequest_("/orders", "post", { amount: amount, currency: "INR", receipt: receipt, partial_payment: false, notes: { type: "bridal_checkout", booking_hash: hash, days: String(booking.days.length), event_dates: booking.days.map(function(day) { return day.eventDate; }).join(", "), sessions: booking.days.map(function(day) { return day.session; }).join(", ") } });
+        order = razorpayRequest_("/orders", "post", { amount: amount, currency: "INR", receipt: receipt, partial_payment: false, notes: {
+          type: "bridal_checkout", booking_hash: hash, days: String(booking.days.length),
+          event_dates: booking.days.map(function(day) { return day.eventDate; }).join(", "),
+          sessions: booking.days.map(function(day) { return day.session; }).join(", "),
+          client_name: booking.name, client_email: booking.email, venue: booking.venue
+        } });
       } catch (error) {
         order = findOrder();
         if (!order) throw error;
@@ -1467,6 +1474,8 @@ function verifyBridalCheckout_(request) {
       payment = razorpayRequest_(path);
     }
     if (payment.id !== paymentId || !paymentMatchesOrder_(payment, orderId, amount) || payment.status !== "captured" || payment.captured !== true) throw backendError_("PAYMENT_NOT_CAPTURED", "Payment is not confirmed yet. If charged, do not pay again; retry verification.");
+    queueStudioReceipt_(payment, { name: notes.client_name, email: notes.client_email || payment.email,
+      dates: notes.event_dates, sessions: notes.sessions, venue: notes.venue });
     return { ok: true, verified: true, orderId: orderId, paymentId: paymentId, amount: amount, currency: "INR" };
   } finally { lock.releaseLock(); }
 }
@@ -1535,4 +1544,130 @@ function createBridalPaymentLink_(request) {
     if (!/^plink_[A-Za-z0-9]+$/.test(link.id || "") || link.reference_id !== reference || !link.notes || link.notes.booking_hash !== hash || link.amount !== amount || link.currency !== "INR" || link.accept_partial !== false || link.amount_paid !== 0 || link.status !== "created" || !/^https:\/\/(?:rzp\.io|rzp\.pay)\/[A-Za-z0-9/_-]+$/.test(url)) throw backendError_("PAYMENT_LINK_INVALID", "The fixed payment amount could not be confirmed. Contact SK Bridal Studio before paying.");
     return { ok: true, paymentLinkId: link.id, url: url, amount: amount, currency: "INR", status: "created", amountPreset: true };
   } finally { lock.releaseLock(); }
+}
+
+// Payment receipts. Run once as the web app owner, then publish a new version.
+function setupStudioReceipts() {
+  MailApp.getRemainingDailyQuota();
+  studioReceiptLogo_();
+  studioReceiptSheet_();
+  if (!ScriptApp.getProjectTriggers().some(function(t) { return t.getHandlerFunction() === "sendStudioReceipts"; })) {
+    ScriptApp.newTrigger("sendStudioReceipts").timeBased().everyMinutes(5).create();
+  }
+}
+
+function studioReceiptSheet_() {
+  const book = SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
+  const title = "SK Payment Receipts";
+  let sheet = book.getSheetByName(title);
+  if (!sheet) {
+    sheet = book.insertSheet(title);
+    sheet.appendRow(["Payment ID", "Status", "Updated", "Receipt data", "Attempts"]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+// Both verification handlers already hold the script lock. Mail failures must
+// never turn a captured payment into a failed checkout.
+function queueStudioReceipt_(payment, customer) {
+  try {
+    if (payment.status !== "captured" || payment.captured !== true || payment.currency !== "INR") return;
+    const sheet = studioReceiptSheet_();
+    if (sheet.getLastRow() > 1 && sheet.getRange(2, 1, sheet.getLastRow() - 1, 1)
+        .createTextFinder(payment.id).matchEntireCell(true).matchCase(true).findNext()) return;
+    const data = {
+      id: payment.id, order: payment.order_id, amount: payment.amount,
+      method: payment.method || "", timestamp: payment.created_at * 1000 || Date.now(),
+      name: customer.name || "Client", email: customer.email || "",
+      course: customer.course, dates: customer.dates, sessions: customer.sessions, venue: customer.venue
+    };
+    const live = /^rzp_live_/.test(PropertiesService.getScriptProperties().getProperty("RAZORPAY_KEY_ID"));
+    sheet.appendRow([data.id, live ? "Pending" : "Test", new Date(), JSON.stringify(data), 0]);
+    SpreadsheetApp.flush();
+  } catch (_) {
+    console.error("Receipt queue unavailable for " + payment.id);
+  }
+}
+
+function studioReceiptLogo_() {
+  const response = UrlFetchApp.fetch("https://skbridalstudio.web.app/Sk_logo_black.png");
+  const bytes = response.getContent();
+  if (bytes.length < 8 || bytes[1] !== 80 || bytes[2] !== 78 || bytes[3] !== 71) throw new Error("Studio logo unavailable");
+  return "data:image/png;base64," + Utilities.base64Encode(bytes);
+}
+
+function studioReceiptHtml_(data, logo, date) {
+  function esc(value) {
+    return String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  const money = "INR " + (data.amount / 100).toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ",");
+  const sessions = String(data.sessions || "").split(", ");
+  const service = data.course ? esc(data.course) : "Bridal booking advance<br>" +
+    String(data.dates || "").split(", ").map(function(day, i) {
+      return esc(day.split("-").reverse().join("/")) + " &nbsp; " + esc(sessions[i]);
+    }).join("<br>") + (data.venue ? "<br>Venue &middot; " + esc(data.venue) : "");
+  const terms = data.course
+    ? "This receipt records your course advance. We will confirm any remaining balance separately."
+    : "The booking advance is non-refundable. Please share this receipt in your booking WhatsApp chat. Your booking is confirmed once the studio verifies your details and confirms the dates.";
+  return '<!doctype html><html><head><meta charset="utf-8"><style>' +
+    '@page{size:A4;margin:18mm}body{font:14px/1.55 Arial,sans-serif;color:#402a23;margin:0 auto;max-width:680px;overflow-wrap:anywhere}' +
+    'table{width:100%;border-collapse:collapse;table-layout:fixed}td{vertical-align:top;padding:9px 0}h1,h2{font:30px Georgia,serif;margin:0 0 6px}h2{font-size:23px}' +
+    'small{display:block;font:bold 11px Arial;letter-spacing:1.5px;color:#865b39;margin-bottom:6px;text-transform:uppercase}' +
+    '.right{text-align:right}.line{border-bottom:1px solid #dac7b6;padding-bottom:20px;margin-bottom:22px}.total{background:#432a22;color:white;padding:18px;margin:18px 0}.foot{font-size:12px;color:#664837}p{margin:18px 0}</style></head><body>' +
+    '<div class="line"><img style="float:right;width:74px" src="' + logo + '" alt="SK"><h1>SK Bridal Studio</h1><small>Beauty &middot; Elegance &middot; Grace</small></div>' +
+    '<h2>Payment receipt</h2>SK-' + esc(data.id) + '<table><tr><td><small>Received from</small><b>' + esc(data.name) + '</b><br>' + esc(data.email) +
+    '</td><td class="right"><small>Payment date</small>' + esc(date) + '</td></tr></table>' +
+    '<p><small>Service</small>' + service + '</p><div class="total"><b style="float:right;font-size:18px">' + money + '</b>Advance paid</div>' +
+    '<div class="line"><small>Paid via Razorpay ' + esc(data.method).toUpperCase() + '</small>Payment ID &nbsp; ' + esc(data.id) + '<br>Order ID &nbsp; ' + esc(data.order) + '</div>' +
+    '<p><small>Terms and conditions</small>' + terms + '</p><div class="foot">Thank you for choosing SK Bridal Studio.<br>+91 86680 38093 &nbsp; &middot; &nbsp; skbridalstudioteam@gmail.com</div></body></html>';
+}
+
+// Claim one row at a time. Never automatically resend an ambiguous delivery.
+function sendStudioReceipts() {
+  const sheet = studioReceiptSheet_();
+  if (sheet.getLastRow() < 2) return;
+  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getValues();
+  let logo, count = 0;
+  for (let i = 0; i < rows.length && count < 10; i++) {
+    if (rows[i][1] !== "Pending") continue;
+    if (!MailApp.getRemainingDailyQuota()) return;
+    const lock = LockService.getScriptLock();
+    if (!lock.tryLock(5000)) return;
+    const range = sheet.getRange(i + 2, 1, 1, 5);
+    let row;
+    try {
+      row = range.getValues()[0];
+      if (row[0] !== rows[i][0] || row[1] !== "Pending") continue;
+      row[1] = "Processing";
+      row[2] = new Date();
+      row[4] = Number(row[4]) + 1;
+      range.setValues([row]);
+      SpreadsheetApp.flush();
+    } finally { lock.releaseLock(); }
+    count++;
+    let status = "Review";
+    try {
+      const data = JSON.parse(row[3]);
+      if (data.id !== row[0] || !/^pay_[A-Za-z0-9]+$/.test(data.id) ||
+          !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(data.email)) throw new Error("Review recipient");
+      status = row[4] < 3 ? "Pending" : "Review";
+      logo = logo || studioReceiptLogo_();
+      const date = Utilities.formatDate(new Date(data.timestamp), "Asia/Kolkata", "dd MMM yyyy, hh:mm a 'IST'");
+      const html = studioReceiptHtml_(data, logo, date);
+      const pdf = Utilities.newBlob(html, "text/html", "receipt.html").getAs("application/pdf").setName("SK-" + data.id + ".pdf");
+      status = "Review";
+      MailApp.sendEmail({
+        to: data.email, name: "SK Bridal Studio", replyTo: "skbridalstudioteam@gmail.com",
+        subject: "SK Bridal Studio | Payment receipt SK-" + data.id,
+        body: "Thank you for choosing SK Bridal Studio.\n\nWe received your advance of INR " + (data.amount / 100).toFixed(2) +
+          " for " + (data.course || "your bridal booking") + ". Your PDF receipt is attached.\n\n" +
+          (data.course ? "We will confirm any remaining balance separately." : "Please share the receipt in your booking WhatsApp chat for confirmation.") +
+          "\n\nSK Bridal Studio\n+91 86680 38093", attachments: [pdf]
+      });
+      status = "Sent";
+    } catch (_) { console.error("Receipt processing failed for " + row[0]); }
+    if (range.getValues()[0][0] !== row[0]) throw new Error("Receipt row moved during delivery");
+    sheet.getRange(i + 2, 2, 1, 2).setValues([[status, new Date()]]);
+  }
 }
